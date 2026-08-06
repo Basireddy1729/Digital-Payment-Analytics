@@ -1,0 +1,167 @@
+FINTECH PAYMENT TRANSACTION ANALYSIS — EDA SUMMARY REPORT
+Dataset: 101,232 transactions | Period: 2024-01-01 to 2024-12-31
+
+==============================================================================
+1. VOLUME & CENTRAL TENDENCY
+==============================================================================
+Total transactions:            101,232
+Total payment volume (Success): Rs 206,919,013
+Average transaction value:      Rs 2,237.16
+Median transaction value:       Rs 1,328.34
+Std deviation:                  Rs 2,899.95
+
+==============================================================================
+2. PAYMENT MODE DISTRIBUTION
+==============================================================================
+  UPI              58,694 txns  (58.0%)
+  Debit Card       15,168 txns  (15.0%)
+  Credit Card      13,153 txns  (13.0%)
+  Net Banking       8,211 txns  (8.1%)
+  Wallet            6,006 txns  (5.9%)
+
+==============================================================================
+3. STATE-WISE TRANSACTION ANALYSIS
+==============================================================================
+Top 5 states by transaction value:
+  Maharashtra          Rs 36,858,806
+  Karnataka            Rs 24,085,429
+  Delhi                Rs 22,763,756
+  Tamil Nadu           Rs 20,332,744
+  Telangana            Rs 17,536,422
+Bottom 5 states by transaction value:
+  Kerala               Rs 5,618,244
+  Bihar                Rs 4,347,568
+  Odisha               Rs 2,055,032
+  Jharkhand            Rs 1,737,657
+  Assam                Rs 1,547,929
+
+==============================================================================
+4. MERCHANT-WISE ANALYSIS
+==============================================================================
+Top 10 merchants by transaction value:
+  Croma                  Rs 8,308,920
+  Apple Store India      Rs 7,888,404
+  Samsung Store          Rs 7,677,539
+  Vijay Sales            Rs 7,582,100
+  Reliance Digital       Rs 7,195,376
+  Amazon India           Rs 6,606,025
+  Meesho                 Rs 6,579,471
+  Flipkart               Rs 6,518,668
+  Myntra                 Rs 6,298,185
+  MakeMyTrip             Rs 6,230,899
+
+==============================================================================
+5. HOURLY TREND
+==============================================================================
+Peak transaction hour: 19:00 with 8,664 transactions
+
+==============================================================================
+6. DAILY / WEEKDAY TREND & WEEKEND VS WEEKDAY
+==============================================================================
+Transactions by weekday:
+  Monday     13,318
+  Tuesday    13,227
+  Wednesday  13,191
+  Thursday   13,190
+  Friday     13,001
+  Saturday   17,735
+  Sunday     17,570
+Avg transactions/day — Weekday: 252 | Weekend: 339 | Weekend uplift: +34.9%
+
+==============================================================================
+7. MONTHLY & QUARTERLY TREND
+==============================================================================
+Monthly transaction value:
+  January    Rs 14,290,279
+  February   Rs 13,734,951
+  March      Rs 15,968,157
+  April      Rs 15,120,615
+  May        Rs 16,069,949
+  June       Rs 15,736,303
+  July       Rs 15,682,372
+  August     Rs 16,221,641
+  September  Rs 15,430,023
+  October    Rs 24,826,813
+  November   Rs 24,523,731
+  December   Rs 19,314,179
+Quarterly transaction value:
+  Q1  Rs 43,993,388
+  Q2  Rs 46,926,867
+  Q3  Rs 47,334,036
+  Q4  Rs 68,664,723
+
+==============================================================================
+8. DEMOGRAPHIC ANALYSIS (AGE / INCOME / GENDER)
+==============================================================================
+Age group summary (count, total value, avg value):
+  18-25    count= 13,488  total=Rs30,348,387  avg=Rs2,250
+  26-35    count= 16,916  total=Rs37,864,981  avg=Rs2,238
+  36-45    count= 19,340  total=Rs43,312,432  avg=Rs2,240
+  46-55    count= 17,211  total=Rs38,062,108  avg=Rs2,211
+  56+      count= 25,537  total=Rs57,331,106  avg=Rs2,245
+Gender summary:
+  Female   count= 42,354  total=Rs94,792,290
+  Male     count= 48,313  total=Rs108,033,157
+  Other    count=  1,825  total=Rs4,093,566
+
+==============================================================================
+9. DEVICE & OPERATING SYSTEM ANALYSIS
+==============================================================================
+Device type distribution:
+  Mobile          72,624 (71.7%)
+  Desktop         14,256 (14.1%)
+  POS Terminal    8,255 (8.2%)
+  Tablet          6,097 (6.0%)
+Operating system distribution:
+  Android         60,431 (59.7%)
+  iOS             18,290 (18.1%)
+  Windows         11,409 (11.3%)
+  Embedded OS     8,255 (8.2%)
+  macOS           2,290 (2.3%)
+  Linux           557 (0.6%)
+
+==============================================================================
+10. BANK-WISE ANALYSIS
+==============================================================================
+Top 10 banks by transaction value:
+  State Bank of India       Rs 41,562,119
+  HDFC Bank                 Rs 28,124,877
+  ICICI Bank                Rs 26,105,734
+  Axis Bank                 Rs 21,999,342
+  Punjab National Bank      Rs 14,168,745
+  Bank of Baroda            Rs 11,418,871
+  Kotak Mahindra Bank       Rs 11,239,707
+  Canara Bank               Rs 9,380,906
+  Union Bank of India       Rs 8,861,345
+  IndusInd Bank             Rs 8,116,730
+
+==============================================================================
+11. CASHBACK & REWARD TRENDS
+==============================================================================
+Total cashback disbursed: Rs 1,160,008
+Total reward points issued: 2,607,277
+
+==============================================================================
+12. FRAUD & FAILURE TRENDS
+==============================================================================
+Overall success rate:  91.37%
+Overall failure rate:  7.47%
+Overall fraud rate:    1.16%
+
+==============================================================================
+13. CUSTOMER SEGMENTATION & HIGH-VALUE CUSTOMERS
+==============================================================================
+Total unique customers (successful txns): 21,875
+Top 1% customer threshold: Rs 74,804
+Top 5 customers by spend:
+  CUST101895   Rs 1,025,434
+  CUST100096   Rs 750,813
+  CUST125827   Rs 589,710
+  CUST121034   Rs 503,372
+  CUST119585   Rs 494,772
+Revenue share from top 20% of customers: 64.5% (classic Pareto/80-20 concentration check)
+
+==============================================================================
+EDA COMPLETE
+==============================================================================
+All charts saved to: C:\Users\Shaik Nawaz\OneDrive\Desktop\MBA Project\Python\..\Documentation\EDA_Charts

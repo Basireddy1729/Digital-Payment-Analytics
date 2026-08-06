@@ -1,0 +1,99 @@
+FINTECH PAYMENT TRANSACTION ANALYSIS — FINANCIAL ANALYSIS REPORT (Step 6)
+Period analyzed: 2024-01-01 to 2024-12-31
+
+==============================================================================
+1. TRANSACTION GROWTH & REVENUE GROWTH
+Formula: MoM Growth % = (Current Month Value - Prior Month Value) / Prior Month Value * 100
+==============================================================================
+  January    Revenue: Rs    14,290,279   MoM Growth:   n/a
+  February   Revenue: Rs    13,734,951   MoM Growth: -3.9%
+  March      Revenue: Rs    15,968,157   MoM Growth: +16.3%
+  April      Revenue: Rs    15,120,615   MoM Growth: -5.3%
+  May        Revenue: Rs    16,069,949   MoM Growth: +6.3%
+  June       Revenue: Rs    15,736,303   MoM Growth: -2.1%
+  July       Revenue: Rs    15,682,372   MoM Growth: -0.3%
+  August     Revenue: Rs    16,221,641   MoM Growth: +3.4%
+  September  Revenue: Rs    15,430,023   MoM Growth: -4.9%
+  October    Revenue: Rs    24,826,813   MoM Growth: +60.9%
+  November   Revenue: Rs    24,523,731   MoM Growth: -1.2%
+  December   Revenue: Rs    19,314,179   MoM Growth: -21.2%
+
+==============================================================================
+2. CUSTOMER GROWTH
+Formula: New unique customers acquired per month (first transaction date in that month)
+==============================================================================
+  2024-01    New customers: 4,995
+  2024-02    New customers: 3,266
+  2024-03    New customers: 2,751
+  2024-04    New customers: 2,198
+  2024-05    New customers: 1,799
+  2024-06    New customers: 1,458
+  2024-07    New customers: 1,229
+  2024-08    New customers: 1,068
+  2024-09    New customers: 877
+  2024-10    New customers: 1,182
+  2024-11    New customers: 970
+  2024-12    New customers: 627
+
+==============================================================================
+3. CUSTOMER LIFETIME VALUE (CLV) & ARPU
+CLV = historical total revenue per customer. ARPU = Total Revenue / Distinct Customers.
+==============================================================================
+  Average CLV (per customer):  Rs 9,459.15
+  Median CLV (per customer):   Rs 4,563.92
+  Top 1% CLV threshold:        Rs 74,804.32
+  ARPU (Average Revenue/User): Rs 9,459.15
+
+==============================================================================
+4. MERCHANT / PAYMENT MODE / BANK PERFORMANCE
+==============================================================================
+Top 5 merchants by revenue:
+    Croma                Rs 8,308,920
+    Apple Store India    Rs 7,888,404
+    Samsung Store        Rs 7,677,539
+    Vijay Sales          Rs 7,582,100
+    Reliance Digital     Rs 7,195,376
+Payment mode revenue ranking:
+    UPI             Rs 122,363,192
+    Debit Card      Rs 30,567,477
+    Credit Card     Rs 26,538,213
+    Net Banking     Rs 15,497,299
+    Wallet          Rs 11,952,832
+Top 5 banks by revenue:
+    State Bank of India       Rs 41,562,119
+    HDFC Bank                 Rs 28,124,877
+    ICICI Bank                Rs 26,105,734
+    Axis Bank                 Rs 21,999,342
+    Punjab National Bank      Rs 14,168,745
+
+==============================================================================
+5. SUCCESS RATIO & FAILURE RATIO
+Formula: Ratio = Count of status / Total transaction count
+==============================================================================
+  Success Ratio: 91.37%
+  Failure Ratio: 7.47%
+
+==============================================================================
+6. RISK SCORE & FRAUD EXPOSURE
+Risk Score = (Fraud Rate x 0.7 + Failure Rate x 0.3) x 100, scaled 0(low)-100(high)
+==============================================================================
+  Fraud Rate:      1.16%
+  Failure Rate:    7.47%
+  Composite Risk Score (0-100): 3.05
+  Total Fraud Exposure: Rs 2,612,956
+
+==============================================================================
+7. RETURN ON CASHBACK (ROI)
+Formula: (Revenue - Cashback Cost) / Cashback Cost
+==============================================================================
+  Total Revenue (Success):  Rs 206,919,013
+  Total Cashback Cost:      Rs 1,160,008
+  Cashback as % of Revenue: 0.561%
+  Return on Cashback:       177.4x  (Rs 177.4 of net revenue per Rs 1 of cashback spend)
+
+==============================================================================
+8. CUSTOMER PROFITABILITY
+Formula: Net Profitability = Total Spend - Total Cashback Received, per customer
+==============================================================================
+  Most profitable customer: CUST101895 (Rs 1,019,607 net)
+  Average net profitability per customer: Rs 9,406.13

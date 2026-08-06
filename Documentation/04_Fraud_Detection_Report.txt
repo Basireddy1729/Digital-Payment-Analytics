@@ -1,0 +1,78 @@
+FINTECH PAYMENT TRANSACTION ANALYSIS — FRAUD DETECTION REPORT (Step 7)
+Transactions analyzed: 101,232
+
+==============================================================================
+INDICATOR 1 — MULTIPLE FAILED TRANSACTIONS (SAME CUSTOMER, SAME DAY)
+Logic: customer has >= 3 Failed-status transactions on the same calendar day. Suspicious behaviour: repeated failures can indicate card-testing / credential stuffing attempts (an attacker trying stolen card numbers or guessing OTPs).
+==============================================================================
+Customer-days with >=3 failures: 27
+Transactions flagged: 143
+
+==============================================================================
+INDICATOR 2 — HIGH-VALUE TRANSACTIONS
+Logic: Transaction_Amount above the 95th percentile of all transactions. Suspicious behaviour: unusually large payments are disproportionately likely to be fraud, account takeover, or money laundering attempts.
+==============================================================================
+95th percentile threshold: Rs 7,210
+Transactions flagged: 5,062
+
+==============================================================================
+INDICATOR 3 — LOCATION MISMATCH
+Logic: customer's registered State differs from the Merchant_State of the transaction. Suspicious behaviour: a sudden cross-state (or cross-country in a real deployment) transaction is a classic account-takeover / stolen-card signal, especially combined with a night-hour or high-value flag.
+==============================================================================
+Transactions flagged: 10,457 (10.3% of all transactions)
+
+==============================================================================
+INDICATOR 4 — NIGHT TRANSACTIONS (12:00 AM - 4:59 AM)
+Logic: Transaction_Hour between 0 and 4 (inclusive). Suspicious behaviour: genuine customer activity drops sharply overnight; a disproportionate share of fraud rings deliberately operate in these hours to reduce the chance of the real cardholder noticing in real time.
+==============================================================================
+Transactions flagged: 1,975
+
+==============================================================================
+INDICATOR 5 — RAPID TRANSACTIONS (VELOCITY)
+Logic: same customer has >= 4 transactions within the same calendar hour. Suspicious behaviour: legitimate customers rarely transact more than a couple of times per hour; a burst of transactions suggests automated/bot activity or a compromised payment credential being used rapidly before it gets blocked.
+==============================================================================
+Customer-hour windows with >=4 transactions: 300
+Transactions flagged: 1,532
+
+==============================================================================
+INDICATOR 6 — MULTIPLE DEVICES PER CUSTOMER
+Logic: customer has transacted from more than 3 distinct Device_Type values across the observed period. Suspicious behaviour: a legitimate customer typically uses 1-2 personal devices; usage from many device types can indicate credential sharing/theft or a fraud ring testing a card across multiple endpoints.
+==============================================================================
+Customers using >3 distinct device types: 1,142
+Transactions flagged: 27,889
+
+==============================================================================
+INDICATOR 7 — HIGH CASHBACK ABUSE
+Logic: Cashback-to-Transaction_Amount ratio exceeds the 99th percentile of that ratio across all successful transactions. Suspicious behaviour: cashback-farming fraud involves engineering transactions (often via collusive merchants) purely to extract promotional cashback rather than for a genuine purchase.
+==============================================================================
+Cashback ratio 99th percentile threshold: 0.0199
+Transactions flagged: 925
+
+==============================================================================
+COMPOSITE FRAUD RISK SCORE
+Fraud_Risk_Score = count of triggered indicators (0-7) for each transaction. Fraud_Risk_Level: 0 = Clean, 1 = Low, 2 = Medium, 3+ = High/Critical. Thresholds were calibrated against the observed score distribution (independent indicators co-occurring 3+ times together is naturally rare) so the High/Critical band stays a small, genuinely-elevated review queue rather than an empty or oversized bucket. This mirrors a real rules-engine scorecard: no single flag is proof of fraud, but a transaction triggering multiple independent indicators warrants manual review.
+==============================================================================
+  Clean            59,743 transactions (59.02%)
+  Low              35,376 transactions (34.95%)
+  Medium            5,738 transactions (5.67%)
+  High/Critical       375 transactions (0.37%)
+
+==============================================================================
+RULE-ENGINE VALIDATION AGAINST KNOWN FRAUD_FLAG
+Cross-checks the rule-based Fraud_Risk_Level against the dataset's confirmed Fraud_Flag to sanity-check that flagged transactions concentrate where real fraud actually is (a real deployment would use this as a precision/recall check before promoting rules to auto-block actions).
+==============================================================================
+Of 375 High/Critical-risk transactions, 11.5% are confirmed fraud (Fraud_Flag=Yes) — vs a 1.16% base rate across all transactions.
+This confirms the rules engine concentrates confirmed fraud at a much higher density than the population baseline, validating the indicator design.
+
+==============================================================================
+FRAUD PREVENTION RECOMMENDATIONS
+Actionable controls a FinTech risk team would implement based on these findings:
+==============================================================================
+1. Step-up authentication (OTP + biometric) for any transaction scoring 'High/Critical' before allowing it to complete.
+2. Real-time velocity limiting: auto-hold the 4th+ transaction from the same customer within a rolling 60-minute window pending review.
+3. Geo-fencing alerts: notify the customer via SMS/push when a transaction occurs in a state different from their registered/home state.
+4. Night-hour risk multiplier: apply a higher fraud-score weight to transactions between 12 AM-5 AM, especially for new or dormant-reactivated customer segments.
+5. Device fingerprinting: cap the number of 'trusted' devices per customer and require re-verification when a new device is used for a high-value transaction.
+6. Cashback/promo abuse controls: rate-limit cashback claims per customer per campaign and flag merchants with abnormally high cashback-to-sales ratios for audit.
+7. Failed-transaction lockout: temporarily lock a payment instrument after 3 failures in a day and require the customer to re-verify via the issuing bank's channel.
+8. Feed all 7 rule-based flags as engineered features into a supervised ML model (e.g., gradient boosting) trained on the Fraud_Flag label to move from rules to a calibrated fraud-probability score.

@@ -1,0 +1,11 @@
+# Generated datasets — regenerate via Python/01-05_*.py (see README.md, fixed random seed)
+Dataset/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
